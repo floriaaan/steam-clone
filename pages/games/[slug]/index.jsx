@@ -8,7 +8,7 @@ import { SubInfo } from "../../../components/Game/SubInfo";
 import { Layout } from "../../../components/Layout/Layout";
 import { useAuth } from "../../../hooks/useAuth";
 
-import firebase from "../../../libs/firebase";
+import { getAllSlugs, getGameBySlug } from "../../../libs/mockData";
 
 const GamePage = ({
   slug,
@@ -22,7 +22,7 @@ const GamePage = ({
   releaseDate,
   developper,
   publisher,
-  tags
+  tags,
 }) => {
   const { library } = useAuth();
   const gameIndex = library?.findIndex((el) => el.slug === slug);
@@ -35,7 +35,7 @@ const GamePage = ({
 
   useEffect(
     () => setOwned(library?.findIndex((el) => el.slug === slug) !== -1),
-    [slug]
+    [slug, library]
   );
 
   return (
@@ -49,23 +49,21 @@ const GamePage = ({
             className="object-cover w-full h-full md:h-auto xl:h-screen"
             src={backgroundUrl}
             alt={slug + "-background"}
-          ></img>
+          />
           <div className="absolute bottom-0 left-0 flex flex-col p-5">
             <motion.img
               layoutId={slug + "_logo"}
               className="max-h-24 md:w-auto md:h-full md:max-h-32"
               src={logoUrl}
               alt={slug + "-logo"}
-            ></motion.img>
+            />
           </div>
           {owned && (
             <div className="absolute inset-0 flex items-center justify-center invisible md:visible">
               <motion.button
-                // animate={{ scale: 1 }}
                 whileHover={{ scale: 1.1 }}
-                // transition={{ duration: 1 }}
                 whileTap={{ scale: 0.9 }}
-                className={`h-32 w-32  bg-opacity-75 blur-lg rounded-full -mt-16 flex justify-center items-center focus:outline-none`}
+                className="h-32 w-32 bg-opacity-75 blur-lg rounded-full -mt-16 flex justify-center items-center focus:outline-none"
               >
                 <svg
                   version="1.1"
@@ -107,7 +105,7 @@ const GamePage = ({
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 1 }}
-        className={`mt-6 flex flex-col md:grid grid-cols-8 gap-4 md:h-24 mx-6`}
+        className="mt-6 flex flex-col md:grid grid-cols-8 gap-4 md:h-24 mx-6"
       >
         <div className="flex flex-col justify-center w-full col-span-3 py-4 pl-8 bg-gray-800 bg-opacity-50">
           <h4 className="text-2xl font-light tracking-wider text-gray-200">
@@ -137,9 +135,7 @@ const GamePage = ({
           {owned ? (
             <div className="flex items-center justify-end h-full md:pr-16">
               <motion.button
-                // animate={{ scale: 1 }}
                 whileHover={{ scale: 1.1 }}
-                // transition={{ duration: 1 }}
                 whileTap={{ scale: 0.9 }}
                 className="inline-flex items-center px-6 py-3 text-lg font-medium tracking-wider text-white uppercase bg-green-700 focus:outline-none"
               >
@@ -169,9 +165,7 @@ const GamePage = ({
 
               <Link href={`/games/${slug}/buy`}>
                 <motion.button
-                  // animate={{ scale: 1 }}
                   whileHover={{ scale: 1.1 }}
-                  // transition={{ duration: 1 }}
                   whileTap={{ scale: 0.9 }}
                   className="inline-flex items-center px-6 py-3 text-lg font-medium tracking-wider text-white uppercase bg-gray-700 focus:outline-none"
                 >
@@ -212,19 +206,6 @@ const GamePage = ({
           {specifications.minimal && (
             <Specifications
               title="Minimal specifications"
-              // os="win"
-              // arch="Système d'exploitation et processeur 64 bits nécessaires"
-              // osDetails="Windows 7 or 10"
-              // processor="Intel Core i5-3570K or AMD FX-8310"
-              // ram="8 GB de mémoire"
-              // gpu="NVIDIA GeForce GTX 780 or AMD Radeon RX 470"
-              // directX="Version 12"
-              // diskSpace="70 GB d'espace disque disponible"
-              // more="In this game you
-              // will encounter a variety of visual effects that may provide
-              // seizures or loss of consciousness in a minority of people. If you
-              // or someone you know experiences any of the above symptoms while
-              // playing, stop and seek medical attention immediately."
               color={color}
               {...specifications.minimal}
             />
@@ -232,15 +213,6 @@ const GamePage = ({
           {specifications.recommended && (
             <Specifications
               title="Recommended specifications"
-              // os="win"
-              // arch="Système d'exploitation et processeur 64 bits nécessaires"
-              // osDetails="Windows 10"
-              // processor="Intel Core i7-4790 or AMD Ryzen 3 3200G"
-              // ram="12 GB de mémoire"
-              // gpu="GTX 1060 6GB / GTX 1660 Super or Radeon RX 590"
-              // directX="Version 12"
-              // diskSpace="70 GB d'espace disque disponible"
-              // more="SSD recommended"
               color={color}
               {...specifications.recommended}
             />
@@ -251,25 +223,18 @@ const GamePage = ({
   );
 };
 
-export async function getServerSideProps(ctx) {
-  const { slug } = ctx.query;
-  const gameRef = firebase.firestore().collection("games").doc(slug);
-  const game = await gameRef.get();
-
-  const minimalSpecs = await gameRef
-    .collection("specifications")
-    .doc("minimal")
-    .get();
-  const recommendedSpecs = await gameRef
-    .collection("specifications")
-    .doc("recommended")
-    .get();
-  const specifications = {
-    minimal: minimalSpecs.exists ? minimalSpecs.data() : null,
-    recommended: recommendedSpecs.exists ? recommendedSpecs.data() : null,
+export async function getStaticPaths() {
+  const slugs = getAllSlugs();
+  return {
+    paths: slugs.map((slug) => ({ params: { slug } })),
+    fallback: false,
   };
+}
 
-  return { props: { slug, ...game.data(), specifications } };
+export async function getStaticProps({ params }) {
+  const game = getGameBySlug(params.slug);
+  if (!game) return { notFound: true };
+  return { props: { ...game } };
 }
 
 export default GamePage;

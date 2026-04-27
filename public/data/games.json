@@ -1,0 +1,226 @@
+[
+  {
+    "slug": "cyberpunk-2077",
+    "backgroundUrl": "https://media.melty.fr/article-4313652-so/media.jpg",
+    "logoUrl": "https://i.shgcdn.com/6c053630-2241-4b11-8b35-2cec9043d819/-/format/auto/-/preview/3000x3000/-/quality/lighter/",
+    "color": "yellow",
+    "title": "Cyberpunk 2077",
+    "price": "69.99$",
+    "description": "Cyberpunk 2077 is an open-world, action-adventure story set in Night City, a megalopolis obsessed with power, glamour and body modification. You play as V, a mercenary outlaw going after a one-of-a-kind implant that is the key to immortality.",
+    "releaseDate": "December 10, 2020",
+    "developper": "CD Projekt Red",
+    "publisher": "CD Projekt",
+    "tags": ["Open World", "RPG", "Cyberpunk", "Action", "Sci-fi"],
+    "specifications": {
+      "minimal": {
+        "arch": "64-bit processor and operating system required",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i5-3570K or AMD FX-8310",
+        "ram": "8 GB RAM",
+        "gpu": "NVIDIA GeForce GTX 780 or AMD Radeon RX 470",
+        "directX": "Version 12",
+        "diskSpace": "70 GB"
+      },
+      "recommended": {
+        "arch": "64-bit processor and operating system required",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i7-4790 or AMD Ryzen 3 3200G",
+        "ram": "12 GB RAM",
+        "gpu": "GTX 1060 6GB / GTX 1660 Super or Radeon RX 590",
+        "directX": "Version 12",
+        "diskSpace": "70 GB"
+      }
+    }
+  },
+  {
+    "slug": "ori",
+    "backgroundUrl": "https://www.fanbyte.com/wp-content/uploads/2020/07/ori.jpg",
+    "logoUrl": "https://steamcdn-a.akamaihd.net/steam/apps/261570/logo.png?t=1424994057",
+    "color": "blue",
+    "title": "Ori and the Blind Forest",
+    "price": "19.99$",
+    "description": "Ori and the Blind Forest is a platform adventure game that tells the tale of a young orphan destined for heroics, through a visually stunning action platformer crafted by Moon Studios.",
+    "releaseDate": "March 11, 2015",
+    "developper": "Moon Studios",
+    "publisher": "Microsoft Studios",
+    "tags": ["Platformer", "Adventure", "Indie", "Beautiful", "Atmospheric"],
+    "specifications": {
+      "minimal": {
+        "arch": "64-bit",
+        "osDetails": "Windows 7",
+        "processor": "Intel Core 2 Duo E8400",
+        "ram": "4 GB RAM",
+        "gpu": "NVIDIA GeForce 8800 GT",
+        "directX": "Version 9.0",
+        "diskSpace": "4 GB"
+      },
+      "recommended": null
+    }
+  },
+  {
+    "slug": "adibou-2",
+    "backgroundUrl": "https://adibou.mrtino.eu/img/adibou2.jpg",
+    "logoUrl": "https://images.launchbox-app.com/ddceecee-4038-411f-99a0-be67b2d3f206.png",
+    "color": "purple",
+    "title": "Adibou et l'Ombre Verte",
+    "price": "5.99$",
+    "description": "Help Adibou and friends solve mysteries and complete educational puzzles in this classic French adventure game loved by generations.",
+    "releaseDate": "1995",
+    "developper": "Coktel Vision",
+    "publisher": "Sierra On-Line",
+    "tags": ["Educational", "Adventure", "Kids"],
+    "specifications": {
+      "minimal": null,
+      "recommended": null
+    }
+  },
+  {
+    "slug": "minecraft",
+    "backgroundUrl": "https://i.imgur.com/8QCax1W.png",
+    "logoUrl": "https://pngimg.com/uploads/minecraft/minecraft_PNG16.png",
+    "color": "red",
+    "title": "Minecraft",
+    "price": "25.99$",
+    "description": "Explore randomly generated worlds and build amazing things from the simplest of homes to the grandest of castles. Play in creative mode with unlimited resources or mine deep into the world in survival mode, crafting weapons and armor to fend off the dangerous mobs.",
+    "releaseDate": "November 18, 2011",
+    "developper": "Mojang Studios",
+    "publisher": "Mojang Studios",
+    "tags": ["Survival", "Sandbox", "Open World", "Crafting", "Multiplayer"],
+    "specifications": {
+      "minimal": {
+        "arch": "64-bit",
+        "osDetails": "Windows 7 or later",
+        "processor": "Intel Core i3-3210",
+        "ram": "4 GB RAM",
+        "gpu": "Intel HD Graphics 4000",
+        "directX": "Version 11",
+        "diskSpace": "1 GB"
+      },
+      "recommended": {
+        "arch": "64-bit",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i5-4690",
+        "ram": "8 GB RAM",
+        "gpu": "NVIDIA GeForce 700 Series",
+        "directX": "Version 11",
+        "diskSpace": "4 GB"
+      }
+    }
+  },
+  {
+    "slug": "half-life-alyx",
+    "backgroundUrl": "https://gameranx.com/wp-content/uploads/2020/01/Half-Life-Alyx-4K-Wallpaper.jpg",
+    "logoUrl": "https://i.imgur.com/l6zTfqc.png",
+    "color": "gray",
+    "title": "Half-Life: Alyx",
+    "price": "49.99$",
+    "description": "Set between the events of Half-Life and Half-Life 2, Alyx Vance and her father Eli mount an early resistance to the Combine's brutal occupation of Earth.",
+    "releaseDate": "March 23, 2020",
+    "developper": "Valve",
+    "publisher": "Valve",
+    "tags": ["VR", "Action", "Shooter", "Story Rich", "Atmospheric"],
+    "specifications": {
+      "minimal": {
+        "arch": "64-bit",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i5-7500 / AMD Ryzen 5 1600",
+        "ram": "12 GB RAM",
+        "gpu": "NVIDIA GTX 1060 / AMD RX 580",
+        "directX": "Version 11",
+        "diskSpace": "50 GB"
+      },
+      "recommended": {
+        "arch": "64-bit",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i5-7500 / AMD Ryzen 5 1600",
+        "ram": "16 GB RAM",
+        "gpu": "NVIDIA GTX 1070 / AMD Radeon RX Vega 56",
+        "directX": "Version 11",
+        "diskSpace": "50 GB"
+      }
+    }
+  },
+  {
+    "slug": "fifa-21",
+    "backgroundUrl": "https://wallpaperaccess.com/full/1108509.jpg",
+    "logoUrl": "https://media.contentapi.ea.com/content/dam/ea/fifa/fifa-21/buy/common/fifa21-logo-buy-odhfowwo18r-xl-m.png",
+    "color": "gray",
+    "title": "Fifa 21",
+    "price": "49.99$",
+    "description": "FIFA 21 raises the game with fundamental gameplay advancements and a revamped career mode that brings you closer to the real-world football experience.",
+    "releaseDate": "October 9, 2020",
+    "developper": "EA Vancouver",
+    "publisher": "Electronic Arts",
+    "tags": ["Sports", "Football", "Soccer", "Multiplayer", "Co-op"],
+    "specifications": {
+      "minimal": {
+        "arch": "64-bit",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i3-6100 / AMD Athlon X4 880K",
+        "ram": "8 GB RAM",
+        "gpu": "NVIDIA GTX 660 / AMD Radeon R7 260X",
+        "directX": "Version 12",
+        "diskSpace": "50 GB"
+      },
+      "recommended": null
+    }
+  },
+  {
+    "slug": "black-ops-cold-war",
+    "backgroundUrl": "https://compass-ssl.xbox.com/assets/f5/61/f5611b5a-0405-4eb3-ad13-acabc6310b7f.jpg?n=242149_GLP-Page-Hero-1084_1920x1080.jpg",
+    "logoUrl": "https://www.callofduty.com/content/dam/atvi/callofduty/cod-touchui/zeus/common/logos/zeus-logo-light.png",
+    "color": "red",
+    "title": "Call of Duty: Black Ops Cold War",
+    "price": "69.99$",
+    "description": "Black Ops Cold War drops players into the early 1980s global power struggle of the Cold War era, spanning worldwide locales such as East Berlin, Vietnam, Turkey and the Soviet KGB headquarters.",
+    "releaseDate": "November 13, 2020",
+    "developper": "Treyarch",
+    "publisher": "Activision",
+    "tags": ["FPS", "Action", "Multiplayer", "Shooter", "Military"],
+    "specifications": {
+      "minimal": {
+        "arch": "64-bit",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i5-2500K / AMD Ryzen 5 1600X",
+        "ram": "8 GB RAM",
+        "gpu": "NVIDIA GeForce GTX 670 / AMD Radeon HD 7950",
+        "directX": "Version 12",
+        "diskSpace": "82 GB"
+      },
+      "recommended": {
+        "arch": "64-bit",
+        "osDetails": "Windows 10",
+        "processor": "Intel Core i7-8700K / AMD Ryzen 5 3600X",
+        "ram": "16 GB RAM",
+        "gpu": "NVIDIA GeForce RTX 2070 / AMD Radeon RX 5700 XT",
+        "directX": "Version 12",
+        "diskSpace": "82 GB"
+      }
+    }
+  },
+  {
+    "slug": "bioshock-collection",
+    "backgroundUrl": "https://wallpapercave.com/wp/wp5251596.jpg",
+    "logoUrl": "https://img2.pngio.com/bioshock-logo-transparent-png-clipart-free-download-ywd-bioshock-the-collection-png-980_485.png",
+    "color": "blue",
+    "title": "BioShock Collection",
+    "price": "49.99$",
+    "description": "Contains the critically acclaimed BioShock, BioShock 2, and BioShock Infinite, along with all single-player DLC and the Museum of Orphaned Concepts.",
+    "releaseDate": "September 13, 2016",
+    "developper": "2K Games",
+    "publisher": "2K Games",
+    "tags": ["FPS", "Action", "Story Rich", "Atmospheric", "Shooter"],
+    "specifications": {
+      "minimal": {
+        "arch": "64-bit",
+        "osDetails": "Windows 7",
+        "processor": "Intel Core 2 Duo E6750 / AMD Athlon X2 6000+",
+        "ram": "4 GB RAM",
+        "gpu": "2GB VRAM, NVIDIA GeForce GTX 470 / AMD HD 6870",
+        "directX": "Version 11",
+        "diskSpace": "50 GB"
+      },
+      "recommended": null
+    }
+  }
+]
