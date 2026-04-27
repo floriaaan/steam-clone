@@ -8,7 +8,7 @@
     "price": "69.99$",
     "description": "Cyberpunk 2077 is an open-world, action-adventure story set in Night City, a megalopolis obsessed with power, glamour and body modification. You play as V, a mercenary outlaw going after a one-of-a-kind implant that is the key to immortality.",
     "releaseDate": "December 10, 2020",
-    "developper": "CD Projekt Red",
+    "developer": "CD Projekt Red",
     "publisher": "CD Projekt",
     "tags": ["Open World", "RPG", "Cyberpunk", "Action", "Sci-fi"],
     "specifications": {
@@ -41,7 +41,7 @@
     "price": "19.99$",
     "description": "Ori and the Blind Forest is a platform adventure game that tells the tale of a young orphan destined for heroics, through a visually stunning action platformer crafted by Moon Studios.",
     "releaseDate": "March 11, 2015",
-    "developper": "Moon Studios",
+    "developer": "Moon Studios",
     "publisher": "Microsoft Studios",
     "tags": ["Platformer", "Adventure", "Indie", "Beautiful", "Atmospheric"],
     "specifications": {
@@ -66,7 +66,7 @@
     "price": "5.99$",
     "description": "Help Adibou and friends solve mysteries and complete educational puzzles in this classic French adventure game loved by generations.",
     "releaseDate": "1995",
-    "developper": "Coktel Vision",
+    "developer": "Coktel Vision",
     "publisher": "Sierra On-Line",
     "tags": ["Educational", "Adventure", "Kids"],
     "specifications": {
@@ -83,7 +83,7 @@
     "price": "25.99$",
     "description": "Explore randomly generated worlds and build amazing things from the simplest of homes to the grandest of castles. Play in creative mode with unlimited resources or mine deep into the world in survival mode, crafting weapons and armor to fend off the dangerous mobs.",
     "releaseDate": "November 18, 2011",
-    "developper": "Mojang Studios",
+    "developer": "Mojang Studios",
     "publisher": "Mojang Studios",
     "tags": ["Survival", "Sandbox", "Open World", "Crafting", "Multiplayer"],
     "specifications": {
@@ -116,7 +116,7 @@
     "price": "49.99$",
     "description": "Set between the events of Half-Life and Half-Life 2, Alyx Vance and her father Eli mount an early resistance to the Combine's brutal occupation of Earth.",
     "releaseDate": "March 23, 2020",
-    "developper": "Valve",
+    "developer": "Valve",
     "publisher": "Valve",
     "tags": ["VR", "Action", "Shooter", "Story Rich", "Atmospheric"],
     "specifications": {
@@ -149,7 +149,7 @@
     "price": "49.99$",
     "description": "FIFA 21 raises the game with fundamental gameplay advancements and a revamped career mode that brings you closer to the real-world football experience.",
     "releaseDate": "October 9, 2020",
-    "developper": "EA Vancouver",
+    "developer": "EA Vancouver",
     "publisher": "Electronic Arts",
     "tags": ["Sports", "Football", "Soccer", "Multiplayer", "Co-op"],
     "specifications": {
@@ -174,7 +174,7 @@
     "price": "69.99$",
     "description": "Black Ops Cold War drops players into the early 1980s global power struggle of the Cold War era, spanning worldwide locales such as East Berlin, Vietnam, Turkey and the Soviet KGB headquarters.",
     "releaseDate": "November 13, 2020",
-    "developper": "Treyarch",
+    "developer": "Treyarch",
     "publisher": "Activision",
     "tags": ["FPS", "Action", "Multiplayer", "Shooter", "Military"],
     "specifications": {
@@ -207,7 +207,7 @@
     "price": "49.99$",
     "description": "Contains the critically acclaimed BioShock, BioShock 2, and BioShock Infinite, along with all single-player DLC and the Museum of Orphaned Concepts.",
     "releaseDate": "September 13, 2016",
-    "developper": "2K Games",
+    "developer": "2K Games",
     "publisher": "2K Games",
     "tags": ["FPS", "Action", "Story Rich", "Atmospheric", "Shooter"],
     "specifications": {

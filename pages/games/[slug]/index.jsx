@@ -20,7 +20,7 @@ const GamePage = ({
   description,
   specifications,
   releaseDate,
-  developper,
+  developer,
   publisher,
   tags,
 }) => {
@@ -192,7 +192,7 @@ const GamePage = ({
       <section className="mt-6 mb-3 text-gray-200">
         <div className="flex flex-col grid-cols-2 gap-6 mx-6 md:grid lg:grid-cols-3 xl:grid-cols-4">
           <SubInfo
-            developper={developper}
+            developer={developer}
             publisher={publisher}
             releaseDate={releaseDate}
             img={backgroundUrl}
