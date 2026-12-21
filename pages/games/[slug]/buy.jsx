@@ -3,15 +3,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { Layout } from "../../../components/Layout/Layout";
 
-import firebase from "../../../libs/firebase";
-
 import Cards from "react-credit-cards";
 import "react-credit-cards/es/styles-compiled.css";
 import { useAuth } from "../../../hooks/useAuth";
 import { useRouter } from "next/router";
+import { getAllSlugs, getGameBySlug } from "../../../libs/mockData";
 
 const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
-  const { user } = useAuth();
+  const { user, addGameToLibrary } = useAuth();
   const router = useRouter();
   const [card, setCard] = useState({
     cvc: "",
@@ -30,23 +29,14 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
     setCard({ ...card, focus: e.target.name });
   };
 
-  const addToLibrary = async () => {
-    const game = await firebase.firestore().collection("games").doc(slug).get();
-
-    const gameInLibrary = await firebase
-      .firestore()
-      .collection("users")
-      .doc(user.uid)
-      .collection("library")
-      .doc(slug)
-      .set({ ...game.data(), slug, timePlayed: 0 });
-
+  const addToLibrary = () => {
+    addGameToLibrary({ slug, title, color, backgroundUrl, logoUrl, price });
     router.push(`/games/${slug}`);
   };
 
   const [step, setStep] = useState(0);
   const stepsComponents = [
-    <div className="h-full">
+    <div className="h-full" key="step-0">
       <div className="flex flex-col flex-grow">
         <div className="flex flex-col p-4 mt-2 mb-4 bg-gray-900">
           <div className="inline-flex items-center">
@@ -56,7 +46,7 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
                 src={logoUrl}
                 alt={title + "-logo"}
                 layoutId={slug + "_logo"}
-              ></motion.img>
+              />
             </div>
 
             <div className="flex flex-col justify-center ml-4">
@@ -82,49 +72,23 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
 
         <div className="summary">
           <div className="flex flex-col">
-            <div
-              className="inline-flex items-center justify-between"
-              id="subtotal"
-            >
+            <div className="inline-flex items-center justify-between" id="subtotal">
               <div className="text-sm">Subtotal</div>
               <div className="font-medium text-normal">{price}</div>
             </div>
-            <div
-              className="inline-flex items-center justify-between"
-              id="total-discount"
-            >
+            <div className="inline-flex items-center justify-between" id="total-discount">
               <div className="text-sm">Discount</div>
               <div className="text-normal">0.00$</div>
             </div>
-            <div
-              className="inline-flex items-center justify-between"
-              id="total-price"
-            >
+            <div className="inline-flex items-center justify-between" id="total-price">
               <div className="text-sm">Total</div>
-              <div className="font-bold text-yellow-400 text-normal">
-                {price}
-              </div>
+              <div className="font-bold text-yellow-400 text-normal">{price}</div>
             </div>
           </div>
         </div>
         <div>
-          {/* <div className="discount-code">
-              <div className="discount-code__empty">
-                <form className="discount-code__code-container">
-                  <input
-                    type="text"
-                    className="discount-code__input"
-                    placeholder="Saisissez le code de réduction"
-                    name="discountCodeInput"
-                    defaultValue
-                  />
-                </form>
-                <div />
-              </div>
-            </div> */}
           <div className="my-3">
             <h2 className="text-2xl ">Payment method</h2>
-            <div></div>
           </div>
         </div>
         <div className="password-prompt">
@@ -147,7 +111,7 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
         Next
       </motion.button>
     </div>,
-    <div className="flex flex-col">
+    <div className="flex flex-col" key="step-1">
       <div className="inline-flex justify-center w-full">
         <Cards
           cvc={card.cvc}
@@ -185,7 +149,6 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
             onFocus={handleInputFocus}
             className="w-1/5 px-4 py-3 mx-2 mt-2 font-bold text-gray-100 placeholder-gray-600 transition duration-300 bg-white border border-black rounded-lg bg-opacity-10 hover:bg-opacity-5 focus:bg-opacity-0 focus:text-yellow-500 focus:border-yellow-500 focus:bg-black focus:outline-none"
           />
-
           <input
             name="expiry"
             placeholder="Expiry"
@@ -201,7 +164,6 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
   return (
     <Layout noPadding>
       <section className="relative w-full h-full">
-        {/* <motion.div */}
         <div
           className="w-full h-screen bg-black opacity-50"
           layoutId={slug + "_bg"}
@@ -211,9 +173,8 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
             className="object-cover w-full h-full opacity-75"
             src={backgroundUrl}
             alt={slug + "-background"}
-          ></img>
+          />
         </div>
-        {/* </motion.div> */}
 
         <div className="absolute inset-0 flex items-center justify-center w-full h-full">
           <motion.div
@@ -265,8 +226,6 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
                     <span className="ml-2 font-bold text-white">{title}</span>
                   </p>
                 </div>
-
-                {/* Logo ? */}
               </div>
               <svg
                 className="text-gray-600 w-9 h-9"
@@ -283,7 +242,6 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
                 />
               </svg>
             </div>
-            {/* <section className="mt-4">{stepsComponents[step]}</section> */}
             <section className="flex items-end h-full my-4">
               <motion.button
                 whileHover={{ scale: 1.1 }}
@@ -301,12 +259,20 @@ const Buy = ({ slug, title, color, backgroundUrl, logoUrl, price }) => {
   );
 };
 
-export async function getServerSideProps(ctx) {
-  const { slug } = ctx.query;
-  const gameRef = firebase.firestore().collection("games").doc(slug);
-  const game = await gameRef.get();
+export async function getStaticPaths() {
+  const slugs = getAllSlugs();
+  return {
+    paths: slugs.map((slug) => ({ params: { slug } })),
+    fallback: false,
+  };
+}
 
-  return { props: { slug, ...game.data() } };
+export async function getStaticProps({ params }) {
+  const game = getGameBySlug(params.slug);
+  if (!game) return { notFound: true };
+  const { slug, title, color, backgroundUrl, logoUrl, price } = game;
+  return { props: { slug, title, color, backgroundUrl, logoUrl, price } };
 }
 
 export default Buy;
+

@@ -4,7 +4,7 @@ export const SubInfo = ({
   color,
   description,
   releaseDate,
-  developper,
+  developer,
   publisher,
 }) => {
   return (
@@ -46,7 +46,7 @@ export const SubInfo = ({
               </div>
             )}
 
-            {developper && (
+            {developer && (
               <div className="inline-flex items-center justify-between">
                 <div className="text-xs">Developer:</div>
                 <div className="text-sm tracking-wider uppercase font-bold">
@@ -54,7 +54,7 @@ export const SubInfo = ({
                     className={`text-${color}-400 hover:text-${color}-600 duration-300 transition`}
                     // href="https://en.cdprojektred.com/"
                   >
-                    {developper}
+                    {developer}
                   </a>
                 </div>
               </div>

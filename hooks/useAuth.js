@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-const AuthContext = createContext();
-import firebase, { createUser } from "../libs/firebase";
 import { useRouter } from "next/router";
 
+const AuthContext = createContext();
+
 function AuthProvider({ children }) {
-  const auth = useFirebaseAuth();
+  const auth = useMockAuth();
   return <AuthContext.Provider value={auth}>{children}</AuthContext.Provider>;
 }
 
@@ -12,115 +12,110 @@ const useAuth = () => useContext(AuthContext);
 
 export { AuthProvider, useAuth };
 
-const formatUser = async (user) => {
-  return {
-    uid: user.uid,
-    email: user.email,
-    fullname: user.displayName,
-    provider: user.providerData[0].providerId,
-    photoUrl: user.photoURL,
-  };
+// ─── localStorage helpers ────────────────────────────────────────────────────
+
+const USER_KEY = "vapor_user";
+const LIBRARY_KEY = "vapor_library";
+
+const readJSON = (key, fallback) => {
+  if (typeof window === "undefined") return fallback;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
 };
 
-function useFirebaseAuth() {
+const writeJSON = (key, value) => {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(key, JSON.stringify(value));
+};
+
+const removeKey = (key) => {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(key);
+};
+
+// ─── Mock auth implementation ────────────────────────────────────────────────
+
+function useMockAuth() {
   const [user, setUser] = useState(null);
   const [library, setLibrary] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const Router = useRouter();
+  const router = useRouter();
 
-  const handleUser = async (rawUser) => {
-    if (rawUser) {
-      const user = await formatUser(rawUser);
+  // Rehydrate user from localStorage on mount
+  useEffect(() => {
+    const stored = readJSON(USER_KEY, null);
+    setUser(stored);
+    setLoading(false);
+  }, []);
 
-      createUser(user.uid, user);
-
-      setUser(user);
-
-      setLoading(false);
-      return user;
+  // Sync library from localStorage whenever user changes
+  useEffect(() => {
+    if (user?.uid) {
+      setLibrary(readJSON(LIBRARY_KEY + "_" + user.uid, []));
     } else {
-      setUser(false);
-      setLoading(false);
-      return false;
+      setLibrary(null);
     }
+  }, [user]);
+
+  const buildUser = (email, fullname, provider = "password") => ({
+    uid: "mock-" + email.replace(/[^a-z0-9]/gi, "-"),
+    email,
+    fullname,
+    provider,
+    photoUrl: null,
+  });
+
+  const persistUser = (u) => {
+    writeJSON(USER_KEY, u);
+    setUser(u);
+    setLoading(false);
   };
 
   const signin = async (email, password, redirect) => {
     setLoading(true);
-    try {
-      const response = await firebase
-        .auth()
-        .signInWithEmailAndPassword(email, password);
-      handleUser(response.user);
-    } catch (err) {
-      return err;
-    }
-    if (redirect) {
-      Router.push(redirect);
-    } else {
-      Router.push("/");
-    }
+    // Accept any credentials — mock auth always succeeds
+    const u = buildUser(email, email.split("@")[0]);
+    persistUser(u);
+    router.push(redirect ?? "/");
   };
 
   const register = async (email, password, pseudo, redirect) => {
     setLoading(true);
-    const response = await firebase
-      .auth()
-      .createUserWithEmailAndPassword(email, password);
-    handleUser({ ...response.user, displayName: pseudo });
-    if (redirect) {
-      Router.push(redirect);
-    } else {
-      Router.push("/");
-    }
+    const u = buildUser(email, pseudo);
+    persistUser(u);
+    router.push(redirect ?? "/");
   };
 
   const signinWithGoogle = async (redirect) => {
     setLoading(true);
-    const response = await firebase
-      .auth()
-      .signInWithPopup(new firebase.auth.GoogleAuthProvider());
-    handleUser(response.user);
-    if (redirect) {
-      Router.push(redirect);
-    } else {
-      Router.push("/");
-    }
+    const u = buildUser("google@example.com", "Google User", "google.com");
+    persistUser(u);
+    router.push(redirect ?? "/");
   };
 
   const signout = async () => {
-    await firebase.auth().signOut();
-    return await handleUser(false);
+    removeKey(USER_KEY);
+    setUser(false);
+    setLibrary(null);
+    setLoading(false);
   };
 
-  useEffect(() => {
-    const unsubscribe = firebase.auth().onIdTokenChanged(handleUser);
-
-    return () => unsubscribe();
-  }, []);
-
-  useEffect(() => {
-    // user ? Router.push("/") : Router.push("/auth/login");
-    if (user?.uid) {
-      console.log(user.uid);
-      const librarySnapshot = firebase
-        .firestore()
-        .collection("users")
-        .doc(user.uid)
-        .collection("library")
-        .onSnapshot(async function (querySnapshot) {
-          let _tmpList = [];
-
-          querySnapshot.forEach(function (doc) {
-            _tmpList.push({ ...doc.data(), slug: doc.id });
-          });
-
-          setLibrary(_tmpList);
-        });
-      return () => librarySnapshot() && console.log('library: unmounted');
-    }
-  }, [user]);
+  // Exposed helper so buy page can add a game to the library
+  const addGameToLibrary = (game) => {
+    if (!user?.uid) return;
+    const key = LIBRARY_KEY + "_" + user.uid;
+    const current = readJSON(key, []);
+    const alreadyOwned = current.some((g) => g.slug === game.slug);
+    if (alreadyOwned) return;
+    const updated = [...current, { ...game, timePlayed: 0 }];
+    writeJSON(key, updated);
+    setLibrary(updated);
+  };
 
   return {
     user,
@@ -130,5 +125,7 @@ function useFirebaseAuth() {
     signinWithGoogle,
     signout,
     register,
+    addGameToLibrary,
   };
 }
+
